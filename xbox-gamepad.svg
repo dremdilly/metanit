@@ -1,139 +1,210 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Xbox gamepad">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Xbox wireless controller">
   <defs>
-    <!-- Body gradient -->
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+    <!-- Body shading -->
+    <linearGradient id="body" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0"   stop-color="#43484f"/>
+      <stop offset="0.45" stop-color="#262a30"/>
+      <stop offset="1"   stop-color="#101216"/>
+    </linearGradient>
+    <radialGradient id="faceplate" cx="0.5" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#3c4047"/>
+      <stop offset="0.6" stop-color="#23262b"/>
+      <stop offset="1" stop-color="#16181c"/>
+    </radialGradient>
+    <radialGradient id="gripL" cx="0.3" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#2f343a"/>
+      <stop offset="1" stop-color="#0c0d10"/>
+    </radialGradient>
+    <radialGradient id="gripR" cx="0.7" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#2f343a"/>
+      <stop offset="1" stop-color="#0c0d10"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0"   stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1"   stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Analog stick -->
+    <radialGradient id="stickWell" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#0b0c0e"/>
+      <stop offset="0.8" stop-color="#171a1d"/>
+      <stop offset="1" stop-color="#05060700"/>
+    </radialGradient>
+    <radialGradient id="stickCap" cx="0.38" cy="0.32" r="0.8">
       <stop offset="0" stop-color="#3a3f45"/>
-      <stop offset="0.5" stop-color="#23262b"/>
-      <stop offset="1" stop-color="#15171a"/>
-    </linearGradient>
-    <radialGradient id="grip" cx="0.5" cy="0.35" r="0.8">
-      <stop offset="0" stop-color="#2e3238"/>
-      <stop offset="1" stop-color="#101113"/>
+      <stop offset="0.55" stop-color="#1c1f23"/>
+      <stop offset="1" stop-color="#020203"/>
     </radialGradient>
-    <!-- Glossy top sheen -->
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.04"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="stick" cx="0.4" cy="0.35" r="0.75">
-      <stop offset="0" stop-color="#33373d"/>
-      <stop offset="0.7" stop-color="#1a1c1f"/>
-      <stop offset="1" stop-color="#000000"/>
+    <radialGradient id="bumperG" cx="0.5" cy="0.2" r="1">
+      <stop offset="0" stop-color="#2a2e34"/>
+      <stop offset="1" stop-color="#0a0b0d"/>
     </radialGradient>
-    <radialGradient id="xboxBtn" cx="0.5" cy="0.4" r="0.6">
-      <stop offset="0" stop-color="#f4f4f4"/>
-      <stop offset="1" stop-color="#cfd2d4"/>
+    <radialGradient id="xboxBtn" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fbfbfb"/>
+      <stop offset="0.75" stop-color="#e3e5e6"/>
+      <stop offset="1" stop-color="#c4c7c9"/>
     </radialGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    <!-- grip dot texture (Series style) -->
+    <radialGradient id="dot" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <circle cx="3" cy="3" r="2.1" fill="url(#dot)"/>
+    </pattern>
+
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
     </filter>
-    <filter id="inner" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.6"/>
+    <filter id="press" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="emboss" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="-1" stdDeviation="0.6" flood-color="#fff" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#000" flood-opacity="0.7"/>
     </filter>
   </defs>
 
-  <!-- Bumpers (behind body, rounded shoulders) -->
-  <g fill="#1e2024" stroke="#0c0d0f" stroke-width="2">
-    <path d="M96 104 C 62 92 38 96 28 116 C 60 110 110 116 162 128 C 142 112 120 104 96 104 Z"/>
-    <path d="M504 104 C 538 92 562 96 572 116 C 540 110 490 116 438 128 C 458 112 480 104 504 104 Z"/>
+  <!-- ===== Triggers (soft, tucked behind shoulders) ===== -->
+  <g fill="url(#bumperG)" stroke="#070809" stroke-width="2">
+    <path d="M168 118 C 132 100 100 100 84 118 C 108 130 142 134 184 134 C 178 128 172 122 168 118 Z"/>
+    <path d="M472 118 C 508 100 540 100 556 118 C 532 130 498 134 456 134 C 462 128 468 122 472 118 Z"/>
   </g>
 
-  <!-- Main body -->
-  <g filter="url(#soft)">
-    <path fill="url(#body)" stroke="#0a0b0d" stroke-width="2" d="
-      M300 92
-      C 250 92 210 100 180 112
-      C 150 100 120 96 96 100
-      C 50 108 24 150 22 210
-      C 20 272 44 330 86 360
-      C 120 384 150 372 178 344
-      C 210 360 246 366 300 366
-      C 354 366 390 360 422 344
-      C 450 372 480 384 514 360
-      C 556 330 580 272 578 210
-      C 576 150 550 108 504 100
-      C 480 96 450 100 420 112
-      C 390 100 350 92 300 92 Z"/>
-    <!-- grip shading -->
-    <path fill="url(#grip)" opacity="0.55" d="
-      M120 200 C 90 200 70 250 86 322 C 110 380 156 372 188 336
-      C 150 300 132 250 120 200 Z"/>
-    <path fill="url(#grip)" opacity="0.55" d="
-      M480 200 C 510 200 530 250 514 322 C 490 380 444 372 412 336
-      C 450 300 468 250 480 200 Z"/>
-    <!-- top sheen -->
+  <!-- ===== Bumpers (LB / RB) — rounded shoulder bars ===== -->
+  <g fill="url(#bumperG)" stroke="#070809" stroke-width="2">
+    <path d="M250 112 C 196 98 138 100 104 124 C 100 132 104 140 116 144
+             C 156 128 210 122 262 124 C 262 118 258 114 250 112 Z"/>
+    <path d="M390 112 C 444 98 502 100 536 124 C 540 132 536 140 524 144
+             C 484 128 430 122 378 124 C 378 118 382 114 390 112 Z"/>
+  </g>
+
+  <!-- ===== Main body ===== -->
+  <g filter="url(#drop)">
+    <path fill="url(#body)" stroke="#070809" stroke-width="2" d="
+      M320 104
+      C 268 104 224 112 192 126
+      C 158 110 124 104 98 110
+      C 52 120 26 162 24 224
+      C 22 290 48 352 92 384
+      C 128 408 162 394 192 362
+      C 226 380 268 388 320 388
+      C 372 388 414 380 448 362
+      C 478 394 512 408 548 384
+      C 592 352 618 290 616 224
+      C 614 162 588 120 542 110
+      C 516 104 482 110 448 126
+      C 416 112 372 104 320 104 Z"/>
+
+    <!-- Faceplate sheen on upper area -->
+    <path fill="url(#faceplate)" opacity="0.9" d="
+      M320 110 C 250 110 196 124 168 150 C 150 200 156 270 188 320
+      C 240 346 400 346 452 320 C 484 270 490 200 472 150
+      C 444 124 390 110 320 110 Z"/>
+
+    <!-- Grips with dotted texture -->
+    <g>
+      <path id="lgrip" fill="url(#gripL)" d="
+        M150 220 C 110 214 80 250 84 320 C 96 384 150 398 190 360
+        C 158 322 142 268 150 220 Z"/>
+      <path fill="url(#grain)" d="
+        M150 220 C 110 214 80 250 84 320 C 96 384 150 398 190 360
+        C 158 322 142 268 150 220 Z" opacity="0.5"/>
+      <path id="rgrip" fill="url(#gripR)" d="
+        M490 220 C 530 214 560 250 556 320 C 544 384 490 398 450 360
+        C 482 322 498 268 490 220 Z"/>
+      <path fill="url(#grain)" d="
+        M490 220 C 530 214 560 250 556 320 C 544 384 490 398 450 360
+        C 482 322 498 268 490 220 Z" opacity="0.5"/>
+    </g>
+
+    <!-- Top gloss highlight -->
     <path fill="url(#sheen)" d="
-      M300 96 C 230 96 180 112 150 130 C 200 116 250 110 300 110
-      C 350 110 400 116 450 130 C 420 112 370 96 300 96 Z"/>
+      M320 108 C 244 108 188 124 160 146 C 214 128 268 122 320 122
+      C 372 122 426 128 480 146 C 452 124 396 108 320 108 Z"/>
   </g>
 
-  <!-- Left analog stick -->
-  <g filter="url(#inner)">
-    <circle cx="160" cy="180" r="42" fill="#141517"/>
-    <circle cx="160" cy="180" r="34" fill="url(#stick)" stroke="#000" stroke-width="1.5"/>
-    <circle cx="160" cy="180" r="22" fill="#0c0d0e"/>
-    <ellipse cx="153" cy="171" rx="9" ry="6" fill="#4a4f55" opacity="0.5"/>
+  <!-- ===== Left analog stick ===== -->
+  <g filter="url(#press)">
+    <circle cx="170" cy="196" r="46" fill="url(#stickWell)"/>
+    <circle cx="170" cy="196" r="37" fill="#0e0f11"/>
+    <circle cx="170" cy="196" r="34" fill="url(#stickCap)" stroke="#000" stroke-width="1"/>
+    <!-- textured concave ring -->
+    <circle cx="170" cy="196" r="26" fill="none" stroke="#000" stroke-width="3" opacity="0.6"/>
+    <circle cx="170" cy="196" r="20" fill="#0b0c0e"/>
+    <ellipse cx="161" cy="185" rx="11" ry="7" fill="#565c63" opacity="0.45"/>
   </g>
 
-  <!-- Right analog stick -->
-  <g filter="url(#inner)">
-    <circle cx="368" cy="262" r="42" fill="#141517"/>
-    <circle cx="368" cy="262" r="34" fill="url(#stick)" stroke="#000" stroke-width="1.5"/>
-    <circle cx="368" cy="262" r="22" fill="#0c0d0e"/>
-    <ellipse cx="361" cy="253" rx="9" ry="6" fill="#4a4f55" opacity="0.5"/>
+  <!-- ===== Right analog stick ===== -->
+  <g filter="url(#press)">
+    <circle cx="392" cy="286" r="46" fill="url(#stickWell)"/>
+    <circle cx="392" cy="286" r="37" fill="#0e0f11"/>
+    <circle cx="392" cy="286" r="34" fill="url(#stickCap)" stroke="#000" stroke-width="1"/>
+    <circle cx="392" cy="286" r="26" fill="none" stroke="#000" stroke-width="3" opacity="0.6"/>
+    <circle cx="392" cy="286" r="20" fill="#0b0c0e"/>
+    <ellipse cx="383" cy="275" rx="11" ry="7" fill="#565c63" opacity="0.45"/>
   </g>
 
-  <!-- D-pad -->
-  <g transform="translate(232,262)" filter="url(#inner)">
-    <circle r="34" fill="#141517"/>
-    <path fill="#26292e" stroke="#000" stroke-width="1.2" d="
-      M-9 -28 h18 v19 h19 v18 h-19 v19 h-18 v-19 h-19 v-18 h19 z"/>
-    <path fill="#34383e" opacity="0.6" d="M-9 -28 h18 v8 h-18 z"/>
+  <!-- ===== D-pad (faceted dish) ===== -->
+  <g transform="translate(248,286)" filter="url(#emboss)">
+    <circle r="40" fill="#16181b"/>
+    <circle r="40" fill="url(#grain)" opacity="0.35"/>
+    <g fill="#2b2f35" stroke="#000" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-11 -34 h22 l4 4 v17 h17 l4 4 v22 l-4 4 h-17 v17 l-4 4 h-22 l-4 -4 v-17 h-17 l-4 -4 v-22 l4 -4 h17 v-17 z"/>
+    </g>
+    <!-- top-light facets -->
+    <path fill="#3a3f46" opacity="0.7" d="M-11 -34 h22 l4 4 v8 h-30 v-8 z"/>
+    <path fill="#3a3f46" opacity="0.5" d="M-34 -11 h8 v22 h-8 z"/>
+    <circle r="6" fill="#0c0d0f"/>
   </g>
 
-  <!-- ABXY buttons -->
-  <g font-family="Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">
-    <!-- Y top -->
-    <circle cx="440" cy="150" r="20" fill="#e8b91e" stroke="#7a5e00" stroke-width="1.5"/>
-    <text x="440" y="157" fill="#5a4500">Y</text>
-    <!-- X left -->
-    <circle cx="406" cy="184" r="20" fill="#2f6fd6" stroke="#103a82" stroke-width="1.5"/>
-    <text x="406" y="191" fill="#0a2a63">X</text>
-    <!-- B right -->
-    <circle cx="474" cy="184" r="20" fill="#d23b32" stroke="#7a1610" stroke-width="1.5"/>
-    <text x="474" y="191" fill="#5c0f0a">B</text>
-    <!-- A bottom -->
-    <circle cx="440" cy="218" r="20" fill="#3aaa4b" stroke="#13591f" stroke-width="1.5"/>
-    <text x="440" y="225" fill="#0c3d15">A</text>
+  <!-- ===== View / Menu / Share buttons ===== -->
+  <g fill="#15171a" stroke="#000" stroke-width="1">
+    <circle cx="274" cy="196" r="11"/>
+    <circle cx="366" cy="196" r="11"/>
+    <rect x="313" y="225" width="14" height="14" rx="3"/>
+  </g>
+  <g fill="#3a3f46" opacity="0.5">
+    <circle cx="274" cy="192" r="4"/>
+    <circle cx="366" cy="192" r="4"/>
   </g>
 
-  <!-- View / Menu buttons -->
-  <g fill="#16181b" stroke="#000" stroke-width="1">
-    <circle cx="258" cy="180" r="10"/>
-    <circle cx="342" cy="180" r="10"/>
+  <!-- ===== ABXY buttons ===== -->
+  <g font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="21" text-anchor="middle" filter="url(#press)">
+    <!-- Y -->
+    <circle cx="470" cy="160" r="21" fill="#eab308" stroke="#7a5800" stroke-width="1.5"/>
+    <circle cx="470" cy="160" r="21" fill="url(#grain)" opacity="0.15"/>
+    <text x="470" y="167" fill="#5c4400">Y</text>
+    <!-- X -->
+    <circle cx="434" cy="196" r="21" fill="#2563d4" stroke="#103a82" stroke-width="1.5"/>
+    <circle cx="434" cy="196" r="21" fill="url(#grain)" opacity="0.15"/>
+    <text x="434" y="203" fill="#0a2a63">X</text>
+    <!-- B -->
+    <circle cx="506" cy="196" r="21" fill="#dc2e26" stroke="#7a1610" stroke-width="1.5"/>
+    <circle cx="506" cy="196" r="21" fill="url(#grain)" opacity="0.15"/>
+    <text x="506" y="203" fill="#5c0f0a">B</text>
+    <!-- A -->
+    <circle cx="470" cy="232" r="21" fill="#22a83a" stroke="#13591f" stroke-width="1.5"/>
+    <circle cx="470" cy="232" r="21" fill="url(#grain)" opacity="0.15"/>
+    <text x="470" y="239" fill="#0c3d15">A</text>
   </g>
 
-  <!-- Xbox guide button -->
-  <g filter="url(#inner)">
-    <circle cx="300" cy="150" r="26" fill="url(#xboxBtn)" stroke="#aeb1b3" stroke-width="1.5"/>
-    <!-- Xbox sphere logo -->
-    <g transform="translate(300,150)" fill="#107c10">
-      <circle r="18" fill="#107c10"/>
-      <path fill="#ffffff" d="
-        M0 -15
-        C -5 -15 -9 -13 -12 -10
-        C -6 -8 -2 -3 2 3
-        C 5 8 7 12 7 15
-        C 12 12 15 6 15 0
-        C 15 -8 8 -15 0 -15 Z"/>
-      <path fill="#ffffff" d="
-        M0 15
-        C 5 15 9 13 12 10
-        C 6 8 2 3 -2 -3
-        C -5 -8 -7 -12 -7 -15
-        C -12 -12 -15 -6 -15 0
-        C -15 8 -8 15 0 15 Z"/>
+  <!-- ===== Xbox guide button ===== -->
+  <g filter="url(#press)">
+    <circle cx="320" cy="158" r="28" fill="url(#xboxBtn)" stroke="#a9adb0" stroke-width="1.5"/>
+    <circle cx="320" cy="158" r="28" fill="url(#sheen)"/>
+    <g transform="translate(320,158)">
+      <circle r="19" fill="#107c10"/>
+      <!-- Xbox sphere "X" -->
+      <path fill="#fff" d="
+        M0 -16 C -5.5 -16 -10 -13.5 -13 -10
+        C -6.5 -7.5 -2 -2 2.5 4 C 5.5 9 7.5 13 7.5 16
+        C 13 13 16 6.5 16 0 C 16 -8.8 8.8 -16 0 -16 Z"/>
+      <path fill="#fff" d="
+        M0 16 C 5.5 16 10 13.5 13 10
+        C 6.5 7.5 2 2 -2.5 -4 C -5.5 -9 -7.5 -13 -7.5 -16
+        C -13 -13 -16 -6.5 -16 0 C -16 8.8 -8.8 16 0 16 Z"/>
     </g>
   </g>
 </svg>
